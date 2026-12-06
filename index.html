@@ -1,0 +1,108 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061225">
+<title>MUJTABA SIM DATABASE</title>
+<style>
+:root{--cyan:#00d9ff;--blue:#087bff;--panel:#0b1b30;--muted:#9db2c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;padding:24px;display:grid;place-items:center;color:#f5fbff;
+font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#10385d 0%,#071426 43%,#020711 100%)}
+.container{width:min(100%,490px);padding:34px 27px 25px;text-align:center;background:linear-gradient(160deg,rgba(14,35,59,.97),rgba(5,15,29,.98));border:1px solid #13cfff55;border-radius:25px;box-shadow:0 22px 75px #0009,0 0 35px #00bfff19}
+.logo{width:116px;height:116px;margin:0 auto 20px;border-radius:25px;overflow:hidden;border:1px solid #00d9ff99;box-shadow:0 0 28px #00bfff55}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font-size:clamp(22px,5vw,29px);letter-spacing:.7px;line-height:1.25}
+h1 span{color:var(--cyan)}
+.subtitle{margin-top:9px;color:var(--muted);font-size:13px;letter-spacing:1.3px}
+form{margin-top:32px;text-align:left}
+label{display:block;margin:0 0 10px 2px;color:#d5e6f5;font-size:12px;font-weight:700;letter-spacing:1px}
+input{width:100%;padding:16px 15px;border:1px solid #31516d;border-radius:12px;background:#061321;color:white;font-size:16px;outline:none;transition:.2s}
+input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00d9ff1c}
+button{width:100%;border:0;border-radius:12px;padding:16px 14px;margin-top:15px;font-size:13px;font-weight:800;letter-spacing:.8px;cursor:pointer;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+button:disabled{opacity:.65;cursor:wait;transform:none}
+.search{color:#001321;background:linear-gradient(100deg,#00e0ee,#1683ff);box-shadow:0 8px 24px #007bff35}
+.channel{margin-top:13px;color:white;background:#0eaa68;box-shadow:0 8px 24px #00a85a25}
+.result{display:none;margin-top:18px;padding:14px;border:1px solid #31516d;border-radius:12px;background:#081a2b;color:#c6e2f5;font-size:13px;line-height:1.6;text-align:left;overflow-wrap:anywhere}
+.note{margin-top:21px;color:#829bb2;font-size:11px;line-height:1.65}
+footer{margin-top:25px;padding-top:18px;border-top:1px solid #20394c;color:#708ba4;font-size:11px;line-height:1.8}
+@media(max-width:420px){body{padding:14px}.container{padding:28px 20px 22px}.logo{width:100px;height:100px}}
+</style>
+</head>
+<body>
+<main class="container">
+  <div class="logo"><img src="https://user38231.na.imgto.link/public/20261206/729deaeb52ee5508a2ab9594-1000310170.avif
+" alt="NOVA AI Channel Logo"></div>
+  <h1>MUJTABA <span>SIM DATABASE</span></h1>
+  <p class="subtitle">SMART SIM VERIFICATION PORTAL</p>
+
+  <form id="searchForm">
+    <label for="phone">ENTER MOBILE NUMBER</label>
+    <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"
+      placeholder="03XXXXXXXXX" maxlength="11" required>
+    <button class="search" id="searchButton" type="submit">SEARCH SIM DATA</button>
+  </form>
+
+  <div class="result" id="result" role="status" aria-live="polite"></div>
+
+  <button class="channel" type="button"
+    onclick="window.open('https://whatsapp.com/channel/0029Vb7yZMXJf05hh8Nua20Y','_blank','noopener,noreferrer')">
+    FOLLOW NOVA AI AGENCY ON WHATSAPP
+  </button>
+
+  <p class="note">
+    SIM verification must use an authorized provider and the number owner's consent.
+    This demo does not access private subscriber records.
+  </p>
+  <footer>© 2026 MUJTABA SIM DATABASE<br>POWERED BY NOVA AI AGENCY</footer>
+</main>
+<script>
+/*
+  API SETUP:
+  1. Create your own secure backend endpoint for an authorized SIM-verification provider.
+  2. Set API_ENDPOINT below to your backend URL.
+  3. Keep provider API keys on the backend. Never put secret keys in this HTML file.
+*/
+const API_ENDPOINT = ""; // Example: "https://your-domain.com/api/verify"
+const form = document.getElementById("searchForm");
+const phoneInput = document.getElementById("phone");
+const result = document.getElementById("result");
+const searchButton = document.getElementById("searchButton");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const phone = phoneInput.value.trim();
+  if (!/^03\d{9}$/.test(phone)) {
+    result.style.display = "block";
+    result.textContent = "Please enter a valid Pakistani mobile number (11 digits, starting with 03).";
+    return;
+  }
+  result.style.display = "block";
+  if (!API_ENDPOINT) {
+    result.textContent = "Website design is ready. To enable verification, connect an authorized SIM-verification API through a secure backend. No private SIM data is being searched.";
+    return;
+  }
+  searchButton.disabled = true;
+  searchButton.textContent = "PLEASE WAIT...";
+  result.textContent = "Sending a consent-based verification request...";
+  try {
+    const response = await fetch(API_ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({phone, consent: true})
+    });
+    if (!response.ok) throw new Error("Verification service error");
+    const data = await response.json();
+    result.textContent = data.message || "Verification request completed.";
+  } catch (error) {
+    result.textContent = "Could not reach the verification service. Please check your backend API configuration.";
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = "SEARCH SIM DATA";
+  }
+});
+</script>
+</body>
+</html>
